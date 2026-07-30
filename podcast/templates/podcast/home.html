@@ -1,0 +1,78 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ podcast_name|upper }}</title>
+    <link rel="stylesheet" href="{% static 'podcast/style.css' %}">
+</head>
+<body>
+
+    <header style="padding: 40px 20px;">
+        <img src="{% static cover_image %}" class="hero-img" style="width:140px; height:140px; border-radius:20px;" alt="Cover">
+        <!-- استخدام فلتر lower و upper -->
+        <h1>{{ podcast_name|upper }}</h1>
+        <p>معرف البودكاست: <code>{{ podcast_name|lower }}</code></p>
+        <p>تقديم: <b>{{ host_name|title }}</b></p>
+    </header>
+
+    <div class="container" style="margin-top: 30px;">
+        <div class="card" style="text-align: right; width: 100%;">
+            <a href="{% url 'podcast:index' %}" style="text-decoration:none; color:#4f46e5; font-weight:bold;">⬅️ العودة للرئيسية</a>
+            <hr style="margin: 15px 0; border:0; border-top: 1px solid #eee;">
+            
+            <!-- 1. فلتر truncatewords -->
+            <p><b>نبذة مختصرة:</b> {{ bio|truncatewords:8 }}</p>
+            
+            <!-- 2. فلتر date -->
+            <p><b>تاريخ الإطلاق:</b> {{ launch_date|date:"Y-m-d" }}</p>
+            
+            <!-- 3. فلتر add -->
+            <p><b>المستمعون الجدد المتوقعون:</b> {{ listeners_count|add:500 }}</p>
+
+            <!-- 4. فلتر default -->
+            <p><b>الراعي الرسمي:</b> {{ sponsor|default:"لا يوجد راعي حالياً" }}</p>
+
+            <!-- 5. فلتر length مع جملة شرطية كاملة (if / elif / else) -->
+            <p><b>عدد التصنيفات:</b> {{ categories|length }}</p>
+            <p><b>تقييم النشاط:</b> 
+                {% if categories|length > 3 %}
+                    <span style="color:green;">متنوع جداً 🔥</span>
+                {% elif categories|length == 3 %}
+                    <span style="color:blue;">متنوع ومتوازن 👍</span>
+                {% else %}
+                    <span style="color:orange;">تخصص محدد 🎯</span>
+                {% endif %}
+            </p>
+
+            <h3 style="margin-top: 25px; color:#4f46e5;">قائمة الحلقات (إجمالي: {{ episodes|length }}):</h3>
+            
+            <ul style="list-style: none; padding:0; margin-top:15px;">
+                <!-- استخدام الحلقات for -->
+                {% for episode in episodes %}
+                    <li style="background:#f8fafc; padding:15px; border-radius:10px; margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
+                        <div>
+                            <!-- 6. فلتر capfirst -->
+                            <a href="{% url 'podcast:episode_detail' episode.id %}" style="text-decoration:none; color:#0f172a; font-weight:bold;">
+                                🎧 {{ episode.title|capfirst }}
+                            </a>
+                            <span style="font-size:0.85rem; color:#64748b; margin-right:10px;">({{ episode.duration }} دقيقة)</span>
+                        </div>
+                        <div>
+                            <!-- استخدام الشرط if/else -->
+                            {% if episode.is_published %}
+                                <span style="background:#dcfce7; color:#15803d; padding:4px 12px; border-radius:20px; font-size:0.85rem;">متاحة ✅</span>
+                            {% else %}
+                                <span style="background:#fef3c7; color:#b45309; padding:4px 12px; border-radius:20px; font-size:0.85rem;">قريباً ⏳</span>
+                            {% endif %}
+                        </div>
+                    </li>
+                {% empty %}
+                    <li>لا توجد حلقات متاحة حالياً.</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+
+</body>
+</html>
