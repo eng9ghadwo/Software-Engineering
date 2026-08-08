@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+
+{% block title %}إنشاء حساب جديد - منصة صدى الصوتية{% endblock %}
+
+{% block content %}
+<div style="max-width: 400px; margin: 50px auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+    <h2 style="text-align: center; margin-bottom: 20px; color: #1e293b;">إنشاء حساب جديد</h2>
+    
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" style="width: 100%; background: #db2777; color: white; padding: 10px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 10px;">تسجيل</button>
+    </form>
+
+    <p style="text-align: center; margin-top: 20px; font-size: 14px; color: #64748b;">
+        لديك حساب بالفعل؟ 
+        <a href="{% url 'podcast:login' %}" style="color: #db2777; font-weight: bold; text-decoration: none;">تسجيل الدخول</a>
+    </p>
+</div>
+{% endblock %}

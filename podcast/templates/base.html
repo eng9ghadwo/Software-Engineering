@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}منصة صدى الصوتية{% endblock %}</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        /* خلفية وردية هادئة وناعمة تنبض بالراحة */
+        body { background-color: #fdf2f4; color: #4a3b4c; }
+        
+        /* الشريط العلوي */
+        .top-bar { background-color: #f8bbd0; color: #880e4f; text-align: center; padding: 8px; font-size: 13px; font-weight: 600; border-bottom: 1px solid #f48fb1; }
+        
+        /* الهيدر بتدرجات وردية رومانسية وهادئة */
+        header.main-header { background: linear-gradient(135deg, #f48fb1, #ec407a); color: white; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 15px rgba(236,64,122,0.2); }
+        header.main-header h1 { font-size: 22px; font-weight: 600; }
+        header.main-header nav a { color: #fce4ec; margin-left: 20px; text-decoration: none; font-weight: 500; transition: color 0.2s; }
+        header.main-header nav a:hover { color: white; }
+
+        /* المحتوى */
+        .main-container { max-width: 1200px; margin: 35px auto; padding: 0 20px; min-height: 500px; }
+
+        /* الفوتر الهادئ والناعم */
+        footer { background: #fce4ec; color: #880e4f; text-align: center; padding: 25px; margin-top: 50px; font-size: 14px; border-top: 1px solid #f8bbd0; }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        مرحباً بكِ يا مهندسة غدو 🎓 | منصة صدى الصوتية
+    </div>
+
+    <header class="main-header">
+        <h1>🎙️ صدى صوت  </h1>
+        <nav>
+            <a href="{% url 'podcast:index' %}">الرئيسية</a>
+            <a href="/admin/">لوحة التحكم</a>
+            <a href="{% url 'podcast:login' %}">حسابي</a>
+        </nav>
+    </header>
+
+    <div class="main-container">
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2026 | تم التكفل والتطوير بواسطة: المهندسة غدو 🎓</p>
+    </footer>
+
+</body>
+</html>

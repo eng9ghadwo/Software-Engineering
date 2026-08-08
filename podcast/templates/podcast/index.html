@@ -1,32 +1,67 @@
+{% extends 'base.html' %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-    <meta charset="UTF-8">
-    <title>منصة صدى | Sada Podcast</title>
-    <link rel="stylesheet" href="{% static 'podcast/style.css' %}">
-</head>
-<body>
 
-    <header>
-        <img src="{% static 'podcast/images/hero.png' %}" class="hero-img" alt="Sada Podcast">
-        <h1>🎙️ منصة صدى الصوتية</h1>
-        <p>مساحتك الخاصة لاستكشاف أحدث البودكاستات مع نُخبة من المقدمين</p>
-    </header>
+{% block content %}
+<style>
+    .hero-section { text-align: center; margin-bottom: 40px; }
+    .hero-section img { width: 100px; border-radius: 50%; margin-bottom: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    .hero-section h2 { color: #1e293b; font-size: 28px; margin-bottom: 10px; }
+    .hero-section p { color: #64748b; font-size: 16px; }
 
-    <div class="container">
-        <div class="cards-grid">
-            {% for pod in podcasts %}
-                <div class="card">
-                    <img src="{% static pod.image %}" class="host-avatar" alt="{{ pod.host }}">
-                    <h3>{{ pod.title }}</h3>
-                    <p class="host-name">🎙️ المقدم/ة: {{ pod.host }}</p>
-                    <p class="bio">{{ pod.bio }}</p>
-                    <a href="{% url 'podcast:podcast_home' pod.id %}" class="btn">استمع للبودكاست 🎧</a>
-                </div>
-            {% endfor %}
+    /* صندوق البحث الفوري */
+    .search-box { text-align: center; margin-bottom: 30px; }
+    .search-box input { width: 100%; max-width: 450px; padding: 12px 20px; font-size: 16px; border: 2px solid #cbd5e1; border-radius: 25px; outline: none; transition: border-color 0.3s; }
+    .search-box input:focus { border-color: #db2777; }
+
+    /* شبكة البطاقات */
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+    .card { background: white; border-radius: 12px; padding: 20px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); text-align: center; border: 1px solid #e2e8f0; transition: transform 0.2s; }
+    .card:hover { transform: translateY(-5px); }
+    .host-avatar { width: 80px; height: 80px; border-radius: 50%; object-fit: cover; margin-bottom: 15px; border: 3px solid #fce7f3; }
+    .card h3 { font-size: 20px; color: #1e293b; margin-bottom: 8px; }
+    .host-name { color: #db2777; font-weight: 600; font-size: 14px; margin-bottom: 10px; }
+    .bio { color: #64748b; font-size: 14px; margin-bottom: 20px; line-height: 1.5; }
+    .btn { display: inline-block; background: #db2777; color: white; padding: 10px 20px; border-radius: 20px; text-decoration: none; font-weight: 600; font-size: 14px; transition: background 0.2s; }
+    .btn:hover { background: #be185d; }
+</style>
+
+<div class="hero-section">
+    <img src="{% static 'podcast/images/hero.png' %}" alt="Sada Podcast">
+    <h2>منصة صدى الصوتية</h2>
+    <p>مساحتك الخاصة لاستكشاف أحدث البودكاستات مع نُخبة من المقدمين</p>
+</div>
+
+<!-- صندوق البحث الفوري للمذيعين -->
+<div class="search-box">
+    <input type="text" id="searchInput" placeholder="ابحث باسم المذيع (مثال: الدحيح، لبنى)..." onkeyup="filterPodcasts()">
+</div>
+
+<div class="cards-grid" id="cardsGrid">
+    {% for podcast in podcasts %}
+        <div class="card" data-host="{{ podcast.host_name }}">
+            <img src="{% static 'podcast/images/hero.png' %}" class="host-avatar" alt="{{ podcast.host_name }}">
+            <h3>{{ podcast.title }}</h3>
+            <p class="host-name">🎙️ المقدم/ة: {{ podcast.host_name }}</p>
+            <p class="bio">{{ podcast.description }}</p>
+            <a href="#" class="btn">استمع للبودكاست 🎧</a>
         </div>
-    </div>
+    {% endfor %}
+</div>
 
-</body>
-</html>
+<!-- كود JavaScript للفلترة الفورية حسب اسم المذيع -->
+<script>
+function filterPodcasts() {
+    let input = document.getElementById('searchInput').value.toLowerCase();
+    let cards = document.getElementsByClassName('card');
+    
+    for (let i = 0; i < cards.length; i++) {
+        let hostName = cards[i].getAttribute('data-host').toLowerCase();
+        if (hostName.includes(input)) {
+            cards[i].style.display = "";
+        } else {
+            cards[i].style.display = "none";
+        }
+    }
+}
+</script>
+{% endblock %}
