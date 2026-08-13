@@ -3,6 +3,31 @@
 {% block title %}إنشاء حساب جديد - منصة صدى الصوتية{% endblock %}
 
 {% block content %}
+
+<style>
+    /* إخفاء نصوص المساعدة الافتراضية والتعليمات الطويلة للحقول */
+    form .helptext, 
+    .help-text,
+    form p span,
+    form ul {
+        display: none !important;
+    }
+
+    /* إبقاء رسائل الخطأ الحمراء ظاهرة فقط عند الخطأ */
+    form .errorlist {
+        display: block !important;
+        color: #dc3545;
+        font-size: 12px;
+        list-style: none;
+        padding: 0;
+        margin: 5px 0 0 0;
+    }
+
+    form .errorlist li {
+        display: block !important;
+    }
+</style>
+
 <div style="max-width: 400px; margin: 50px auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
     <h2 style="text-align: center; margin-bottom: 20px; color: #1e293b;">إنشاء حساب جديد</h2>
     

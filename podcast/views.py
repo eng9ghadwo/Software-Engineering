@@ -118,12 +118,12 @@ def about(request):
 
 
 # 5. صفحة تسجيل حساب جديد
-def register_view(request):
-  if request.method == 'POST':
-    form = UserCreationForm(request.POST)
-    if form.is_valid():
-      form.save()
-      return redirect('login')
-  else:
-    form = UserCreationForm()
-  return render(request, 'podcast/register.html', {'form': form})
+#def register_view(request):
+ # if request.method == 'POST':
+  #  form = UserCreationForm(request.POST)
+   # if form.is_valid():
+    #  form.save()
+     # return redirect('login')
+  #else:
+   # form = UserCreationForm()
+  #return render(request, 'podcast/register.html', {'form': form})

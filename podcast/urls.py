@@ -1,7 +1,7 @@
 from django.contrib.auth import views as auth_views
 from django.urls import path
 from . import views
-
+from account import views as account_views
 app_name = 'podcast'
 
 urlpatterns = [
@@ -20,5 +20,6 @@ urlpatterns = [
         auth_views.LoginView.as_view(template_name='podcast/login.html'),
         name='login',
     ),
-    path('register/', views.register_view, name='register'),
-]
+   
+
+path('register/', account_views.register_view, name='register'),]
