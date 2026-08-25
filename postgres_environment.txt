@@ -1,0 +1,6 @@
+# انسخي هذه القيم إلى ملف باسم .env في جذر django_sada ثم بدّلي بياناتك الفعلية.
+DJANGO_SECRET_KEY=change-this-to-a-long-random-secret
+DJANGO_DEBUG=True
+DJANGO_ALLOWED_HOSTS=127.0.0.1,localhost
+DATABASE_URL=postgresql://sada_user:change-this-password@127.0.0.1:5432/sada_db
+

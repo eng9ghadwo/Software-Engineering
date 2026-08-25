@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}ملفي الشخصي — صدى{% endblock %}{% block content %}<div class="shell"><div class="form-card"><span class="eyebrow">إعدادات الحساب</span><h1>ملفي الشخصي</h1><p style="color:var(--muted)">مرحبًا {{ request.user }}، حدّث بياناتك بالطريقة التي تفضلها.</p><form method="post">{% csrf_token %}{{ form.as_p }}<button class="button" type="submit">حفظ التغييرات</button></form></div></div>{% endblock %}
+

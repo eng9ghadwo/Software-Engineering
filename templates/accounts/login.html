@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}تسجيل الدخول — صدى{% endblock %}{% block content %}<div class="shell"><div class="form-card"><span class="eyebrow">عودة سعيدة</span><h1>تسجيل الدخول</h1><p style="color:var(--muted)">تابع ما يهمك وادخل إلى مساحة صدى الخاصة بك.</p><form method="post">{% csrf_token %}{{ form.as_p }}{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}<button class="button" type="submit">دخول إلى صدى</button></form><p>ليس لديك حساب؟ <a class="link" href="{% url 'accounts:register' %}">أنشئ حسابًا</a></p></div></div>{% endblock %}
+

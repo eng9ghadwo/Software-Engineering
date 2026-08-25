@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}إدارة {{ model_name }} — صدى{% endblock %}{% block content %}<div class="shell"><div class="form-card"><span class="eyebrow">الاستوديو</span><h1>{% if instance %}تعديل{% else %}إضافة{% endif %} {{ model_name }}</h1><form method="post">{% csrf_token %}{{ form.as_p }}<div style="display:flex;gap:10px"><button class="button" type="submit">حفظ</button><a class="pill" href="{% url 'podcasts:dashboard' %}">إلغاء</a></div></form></div></div>{% endblock %}
+

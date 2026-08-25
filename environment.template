@@ -1,0 +1,8 @@
+# انسخي هذا الملف باسم .env في نفس المجلد ثم بدّلي القيم المناسبة.
+DJANGO_SECRET_KEY=replace-with-a-long-random-secret
+DJANGO_DEBUG=True
+DJANGO_ALLOWED_HOSTS=127.0.0.1,localhost
+
+# PostgreSQL: عدّلي اسم المستخدم وكلمة المرور واسم القاعدة عند الحاجة.
+DATABASE_URL=postgresql://sada_user:change_this_password@127.0.0.1:5432/sada_db
+
