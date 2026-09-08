@@ -29,7 +29,16 @@
   <header class="topbar"><div class="shell nav">
     <a class="brand" href="{% url 'podcasts:home' %}"><span class="brand-mark">ص</span><span>صدى</span></a>
     <nav class="nav-links"><a href="{% url 'podcasts:home' %}">الرئيسية</a><a href="{% url 'podcasts:catalogue' %}">اكتشف</a>{% if user.is_staff %}<a href="{% url 'podcasts:dashboard' %}">الاستوديو</a>{% endif %}</nav>
-    <div class="nav-actions">{% if user.is_authenticated %}<a class="pill" href="{% url 'accounts:profile' %}">ملفي</a><a class="button" href="{% url 'accounts:logout' %}">خروج</a>{% else %}<a class="pill" href="{% url 'accounts:login' %}">دخول</a><a class="button" href="{% url 'accounts:register' %}">ابدأ الآن</a>{% endif %}</div>
+    {% if user.is_authenticated %}
+<a class="pill" href="{% url 'accounts:profile' %}">ملفي</a>
+<a class="pill" href="{% url 'accounts:notifications' %}">
+  الإشعارات
+  {% if request.unread_notifications_count %}
+    ({{ request.unread_notifications_count }})
+  {% endif %}
+</a>
+<a class="button" href="{% url 'accounts:logout' %}">خروج</a>
+{% endif %}
   </div></header>
   {% if messages %}<div class="shell">{% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}</div>{% endif %}
   <main>{% block content %}{% endblock %}</main>
